@@ -1432,6 +1432,129 @@
     }
   }
 
+    /* ========================= BLOG ========================= */
+#blog { background: var(--black-2); }
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.blog-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, #151515 0%, #090909 100%);
+  border: 1px solid rgba(255, 255, 255, .14);
+  overflow: hidden;
+  text-align: left;
+  transition: transform .35s cubic-bezier(.165, .84, .44, 1), border-color .35s ease, box-shadow .35s ease;
+}
+.blog-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 3px;
+  background: var(--yellow);
+  z-index: 2;
+}
+.blog-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--yellow);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .75), 0 0 18px rgba(255, 204, 0, .16);
+}
+.blog-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--black-3);
+}
+.blog-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform .5s ease;
+}
+.blog-card:hover .blog-thumb img { transform: scale(1.06); }
+.blog-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 22px 24px;
+}
+.blog-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+.blog-cat {
+  background: var(--yellow);
+  color: var(--black);
+  font-weight: 900;
+  padding: 3px 8px;
+}
+.blog-date { color: rgba(255, 255, 255, .5); }
+.blog-title {
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+.blog-excerpt {
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, .68);
+  margin-bottom: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.blog-more {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: var(--yellow);
+}
+.blog-more::after {
+  content: "→";
+  transition: transform .25s ease;
+}
+.blog-card:hover .blog-more::after { transform: translateX(5px); }
+
+/* ブログ記事モーダル（本文＋写真） */
+.blog-modal-body {
+  padding: 0 40px 42px;
+  font-size: 15px;
+  line-height: 2;
+  color: rgba(255, 255, 255, .88);
+}
+.blog-modal-body p { margin-bottom: 1.4em; }
+.blog-modal-author {
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(255, 204, 0, .35);
+  font-size: 12px;
+  letter-spacing: .12em;
+  color: var(--yellow);
+}
+
+@media (max-width: 960px) { .blog-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .blog-modal-body { padding: 0 22px 32px; } }
+
+.blog-more {
+  text-decoration: none;
+}
+
   /* =========================
      GOODS
   ========================= */
@@ -1955,6 +2078,7 @@
         <li><a href="#stage-archive">MUSIC ARCHIVE</a></li>
         <li><a href="#news">NEWS</a></li>
         <li><a href="#goods">GOODS</a></li>
+        <li><a href="#blog">BLOG</a></li>
         <li><a href="#gallery">GALLERY</a></li>
         <li><a href="#contact">CONTACT</a></li>
       </ul>
@@ -3600,6 +3724,45 @@
   </div>
 
 </section>
+
+<!-- ========================= BLOG ========================= -->
+
+<section id="blog">
+  <div class="section-head">
+    <h2 class="en">BL<span>O</span>G</h2>
+    <span class="jp">ブログ</span>
+  </div>
+
+  <div class="blog-grid">
+    <article class="blog-card" data-blog="post-1">
+      <div class="blog-thumb">
+        <img src="stage26.JPG" alt="引退ブログ">
+      </div>
+      <div class="blog-body">
+        <div class="blog-meta">
+          <span class="blog-cat"></span>
+        </div>
+        <h3 class="blog-title">引退ブログ</h3>
+        <a class="blog-more" href="https://ameblo.jp/shockers-waseda/theme-10120853667.html" target="_blank" rel="noopener noreferrer">
+          READ
+        </a>
+      </div>
+
+      <div class="blog-grid">
+    <article class="blog-card" data-blog="post-1">
+      <div class="blog-thumb">
+        <img src="" alt="ショカフェス意気込みブログ">
+      </div>
+      <div class="blog-body">
+        <div class="blog-meta">
+          <span class="blog-cat"></span>
+        </div>
+        <h3 class="blog-title">引退ブログ</h3>
+        <a class="blog-more" href="https://ameblo.jp/shockers-waseda/theme-10120853667.html" target="_blank" rel="noopener noreferrer">
+          READ
+        </a>
+      </div>
+    </article>
 
 <!-- =========================
      GALLERY
