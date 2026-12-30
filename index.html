@@ -2116,10 +2116,10 @@
   </div>
 
   <div class="member-tabs">
-    <button class="tab-btn active" data-gen="all">ALL</button>
-    <button class="tab-btn" data-gen="21">21st</button>
+    <button class="tab-btn active" data-gen="active">現役 (ALL)</button>
     <button class="tab-btn" data-gen="22">22nd</button>
     <button class="tab-btn" data-gen="23">23rd</button>
+    <button class="tab-btn" data-gen="ob">OB (21st)</button>
   </div>
 
   <div class="members-grid">
@@ -3815,41 +3815,39 @@
   setTimeout(enterSite,9000);
 
 
-  /* =========================
-     MEMBER FILTER
-  ========================= */
+  /* ========================= MEMBER FILTER ========================= */
+const memberTabs = document.querySelectorAll('.tab-btn');
+const memberCards = document.querySelectorAll('.member-card');
 
-  const memberTabs = document.querySelectorAll('.tab-btn');
-  const memberCards = document.querySelectorAll('.member-card');
-
-  memberTabs.forEach(button=>{
-
-    button.addEventListener('click',()=>{
-
-      const generation = button.dataset.gen;
-
-      memberTabs.forEach(btn=>{
-        btn.classList.remove('active');
-      });
-
-      button.classList.add('active');
-
-      memberCards.forEach(card=>{
-
-        if(
-          generation === 'all' ||
-          card.dataset.gen === generation
-        ){
-          card.style.display='';
-        }else{
-          card.style.display='none';
-        }
-
-      });
-
-    });
-
+function filterMembers(generation) {
+  memberCards.forEach(card => {
+    const cardGen = card.dataset.gen;
+    if (generation === 'active') {
+      // 現役枠：21期以外（22期・23期）を表示
+      card.style.display = (cardGen !== '21') ? '' : 'none';
+    } else if (generation === 'ob') {
+      // OB枠：21期のみ表示
+      card.style.display = (cardGen === '21') ? '' : 'none';
+    } else {
+      // 期別表示（22nd / 23rd）
+      card.style.display = (cardGen === generation) ? '' : 'none';
+    }
   });
+}
+
+// ページ読み込み時は「現役」を表示
+filterMembers('active');
+
+memberTabs.forEach(button => {
+  button.addEventListener('click', () => {
+    const generation = button.dataset.gen;
+    memberTabs.forEach(btn => {
+      btn.classList.remove('active');
+    });
+    button.classList.add('active');
+    filterMembers(generation);
+  });
+});
 
 
   /* =========================
